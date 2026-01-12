@@ -1,0 +1,1247 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Time Study App - by Zamm</title>
+
+    <!-- Bootstrap 5 -->
+    <link href="bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <!-- Bootstrap Icons -->
+    <link href="bootstrap/icons/bootstrap-icons.css" rel="stylesheet" />
+
+    <style>
+      :root {
+        /* Primary Colors */
+        --primary: #457feb;
+        --primary-dark: #2158be;
+        --primary-light: #95b7f7;
+
+        /* Secondary Colors */
+        --secondary: #d1d1d1;
+        --secondary-dark: #a0a0a0;
+        --secondary-light: #ececec;
+
+        /* Accent Colors */
+        --accent-success: #11b67f;
+        --accent-success-dark: #0d8d62;
+        --accent-danger: #dc3545;
+        --accent-danger-dark: #bb2d3b;
+        --accent-warning: #ffc107;
+        --accent-warning-dark: #ffca2c;
+        --accent-info: #0dcaf0;
+
+        /* Neutral Colors */
+        --neutral-50: #f8f9fa;
+        --neutral-100: #e9ecef;
+        --neutral-200: #dee2e6;
+        --neutral-300: #ced4da;
+        --neutral-400: #adb5bd;
+        --neutral-500: #6c757d;
+        --neutral-600: #495057;
+        --neutral-700: #343a40;
+        --neutral-800: #212529;
+
+        /* Background */
+        --bg-light: #f8f9fa;
+        --bg-white: #ffffff;
+
+        /* Text Colors */
+        --text-primary: #212529;
+        --text-secondary: #6c757d;
+        --text-muted: #adb5bd;
+
+        /* Shadows */
+        --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.1);
+        --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.15);
+        --shadow-lg: 0 4px 20px rgba(0, 0, 0, 0.1);
+        --shadow-primary: 0 4px 15px rgba(102, 126, 234, 0.4);
+      }
+
+      /* ================================
+   Bootstrap Button Overrides
+        ================================ */
+
+      /* PRIMARY */
+      .btn-primary {
+        --bs-btn-color: #fff;
+        --bs-btn-bg: var(--primary);
+        --bs-btn-border-color: var(--primary);
+        --bs-btn-hover-color: #fff;
+        --bs-btn-hover-bg: var(--primary-dark);
+        --bs-btn-hover-border-color: var(--primary-dark);
+        --bs-btn-active-bg: var(--primary-dark);
+        --bs-btn-active-border-color: var(--primary-dark);
+        --bs-btn-focus-shadow-rgb: 138, 199, 59;
+      }
+
+      /* SECONDARY */
+      .btn-secondary {
+        --bs-btn-color: var(--neutral-800);
+        --bs-btn-bg: var(--secondary);
+        --bs-btn-border-color: var(--secondary);
+        --bs-btn-hover-bg: var(--secondary-dark);
+        --bs-btn-hover-border-color: var(--secondary-dark);
+        --bs-btn-hover-color: #fff;
+      }
+
+      /* SUCCESS */
+      .btn-success {
+        --bs-btn-bg: var(--accent-success);
+        --bs-btn-border-color: var(--accent-success);
+        --bs-btn-hover-bg: var(--accent-success-dark);
+        --bs-btn-hover-border-color: var(--accent-success-dark);
+      }
+
+      /* DANGER */
+      .btn-danger {
+        --bs-btn-bg: var(--accent-danger);
+        --bs-btn-border-color: var(--accent-danger);
+        --bs-btn-hover-bg: var(--accent-danger-dark);
+        --bs-btn-hover-border-color: var(--accent-danger-dark);
+      }
+
+      /* WARNING */
+      .btn-warning {
+        --bs-btn-color: var(--neutral-800);
+        --bs-btn-bg: var(--accent-warning);
+        --bs-btn-border-color: var(--accent-warning);
+        --bs-btn-hover-bg: var(--accent-warning-dark);
+        --bs-btn-hover-border-color: var(--accent-warning-dark);
+      }
+
+      /* INFO */
+      .btn-info {
+        --bs-btn-color: var(--neutral-800);
+        --bs-btn-bg: var(--accent-info);
+        --bs-btn-border-color: var(--accent-info);
+      }
+
+      /* OUTLINE PRIMARY */
+      .btn-outline-primary {
+        --bs-btn-color: var(--primary);
+        --bs-btn-border-color: var(--primary);
+        --bs-btn-hover-bg: var(--primary);
+        --bs-btn-hover-border-color: var(--primary);
+        --bs-btn-hover-color: #fff;
+        --bs-btn-active-bg: var(--primary-dark);
+        --bs-btn-active-border-color: var(--primary-dark);
+        --bs-btn-active-color: #fff;
+      }
+
+      /* SOFT BUTTON (CUSTOM) */
+      .btn-soft-primary {
+        background-color: var(--primary-light);
+        color: var(--neutral-800);
+        border: none;
+      }
+
+      .btn-soft-primary:hover {
+        background-color: var(--primary);
+        color: #fff;
+      }
+
+      /* COMMON ENHANCEMENTS */
+      .btn {
+        box-shadow: var(--shadow-sm);
+        border-radius: 0.5rem;
+      }
+
+      .btn:focus-visible {
+        box-shadow: 0 0 0 0.25rem rgba(138, 199, 59, 0.35);
+      }
+
+      body {
+        padding-bottom: 100px;
+        background-color: var(--bg-light);
+      }
+
+      .floating-controls {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-top: 2px solid var(--neutral-200);
+        box-shadow: var(--shadow-lg);
+        padding: 16px;
+        z-index: 1000;
+      }
+
+      .controls-inner {
+        max-width: 800px;
+        margin: 0 auto;
+        display: flex;
+        gap: 12px;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .timer-display {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 12px 24px;
+        background: var(--secondary-light);
+        border-radius: 16px;
+        box-shadow: var(--shadow-primary);
+        margin: 0 8px;
+      }
+      .timer-display #stopwatch {
+        font-size: 32px;
+        font-weight: 700;
+        color: var(--primary-dark);
+        letter-spacing: 2px;
+        transition: color 0.3s ease;
+      }
+
+      .timer-display.running #stopwatch {
+        color: var(--bg-white);
+      }
+
+      .control-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        padding: 12px 16px;
+        border-radius: 12px;
+        border: 2px solid var(--neutral-200);
+        background: var(--bg-white);
+        color: var(--neutral-600);
+        font-size: 12px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: all 0.2s;
+        min-width: 70px;
+      }
+
+      .control-btn i {
+        font-size: 24px;
+        font-style: normal;
+        display: block;
+      }
+
+      .control-btn:hover:not(:disabled) {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow-md);
+        border-color: var(--primary);
+        color: var(--primary);
+      }
+
+      .control-btn:active:not(:disabled) {
+        transform: translateY(0);
+      }
+
+      .control-btn:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      .btn-start:not(:disabled) {
+        background: var(--primary);
+        color: var(--bg-white);
+        border-color: var(--primary-light);
+      }
+
+      .btn-start:hover:not(:disabled) {
+        background: var(--primary-dark);
+        border-color: var(--primary);
+        color: var(--bg-white);
+      }
+
+      .btn-record:not(:disabled) {
+        background: var(--accent-danger);
+        color: var(--bg-white);
+        border-color: var(--accent-danger);
+        animation: pulse 2s infinite;
+      }
+
+      .btn-record:hover:not(:disabled) {
+        background: var(--accent-danger-dark);
+        border-color: var(--accent-danger-dark);
+        color: var(--bg-white);
+      }
+
+      .btn-stop:not(:disabled) {
+        background: var(--accent-warning);
+        color: var(--neutral-800);
+        border-color: var(--accent-warning);
+      }
+
+      .btn-stop:hover:not(:disabled) {
+        background: var(--accent-warning-dark);
+        border-color: var(--accent-warning-dark);
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.7;
+        }
+      }
+
+      .obs-cell {
+        position: relative;
+        height: 48px;
+        font-size: 13px;
+        min-height: 48px;
+      }
+
+      tbody tr {
+        height: 48px;
+      }
+
+      tbody td {
+        vertical-align: middle;
+        height: 48px;
+      }
+
+      .obs-badge {
+        position: absolute;
+        top: 0;
+        right: 0;
+        background: var(--accent-success);
+        color: var(--bg-white);
+        font-size: 10px;
+        padding: 1px 4px;
+        border-bottom-left-radius: 4px;
+      }
+
+      table {
+        table-layout: fixed;
+        width: 100%;
+      }
+
+      thead th {
+        position: sticky;
+        top: 0;
+        background: var(--primary);
+        color: white;
+        z-index: 10;
+      }
+
+      th:nth-child(1),
+      td:nth-child(1) {
+        width: 50px;
+        min-width: 50px;
+      }
+      th:nth-child(2),
+      td:nth-child(2) {
+        width: 200px;
+        min-width: 200px;
+      }
+
+      /* Observation columns */
+      td:nth-child(n + 3):nth-child(-n + 14) {
+        width: 40px;
+        min-width: 40px;
+      }
+
+      /* Total, Avg , Normal Time & SMV */
+      th:nth-child(15),
+      td:nth-child(15),
+      th:nth-child(16),
+      td:nth-child(16),
+      th:nth-child(17),
+      td:nth-child(17),
+      th:nth-child(18),
+      td:nth-child(18) {
+        width: 75px;
+        min-width: 75px;
+        font-weight: 600;
+      }
+
+      @media (max-width: 768px) {
+        .controls-inner {
+          gap: 8px;
+        }
+
+        .control-btn {
+          min-width: 60px;
+          padding: 10px 12px;
+        }
+
+        .control-btn span {
+          font-size: 11px;
+        }
+      }
+
+      /* Print Styles */
+      @media print {
+        body {
+          padding-bottom: 0;
+          background-color: white;
+        }
+
+        .floating-controls,
+        .navbar,
+        .btn-outline-danger,
+        .context-menu {
+          display: none !important;
+        }
+
+        .table-responsive {
+          overflow: visible !important;
+        }
+
+        table {
+          page-break-inside: auto;
+        }
+
+        tr {
+          page-break-inside: avoid;
+          page-break-after: auto;
+        }
+
+        thead {
+          display: table-header-group;
+        }
+
+        .container-fluid {
+          padding: 20px;
+        }
+
+        h5 {
+          cursor: default !important;
+        }
+
+        .text-primary {
+          color: #000 !important;
+          cursor: default !important;
+        }
+
+        td[ondblclick] {
+          cursor: default !important;
+        }
+      }
+
+      /* Context Menu */
+      .context-menu {
+        position: fixed;
+        background: white;
+        border: 1px solid var(--neutral-300);
+        border-radius: 8px;
+        box-shadow: var(--shadow-lg);
+        z-index: 9999;
+        min-width: 150px;
+        overflow: hidden;
+      }
+
+      .context-menu-item {
+        padding: 10px 16px;
+        cursor: pointer;
+        transition: background 0.2s;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 14px;
+      }
+
+      .context-menu-item:hover {
+        background: var(--neutral-100);
+      }
+
+      .context-menu-item.danger {
+        color: var(--accent-danger);
+      }
+
+      .context-menu-item.danger:hover {
+        background: var(--accent-danger);
+        color: white;
+      }
+
+      tbody tr {
+        cursor: context-menu;
+      }
+    </style>
+  </head>
+
+  <body class="bg-light">
+    <!-- NAVBAR -->
+    <nav class="navbar">
+      <div class="container-fluid">
+        <span class="navbar-brand fw-semibold"></span>
+        <div>
+          <button id="printBtn" class="btn btn-success btn-sm me-2">
+            <i class="bi bi-printer"></i> Save to PDF
+          </button>
+          <button id="addBtn" class="btn btn-outline-primary btn-sm">
+            <i class="bi bi-plus-circle"></i> Add Element
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- TABLE -->
+    <div class="container-fluid mt-4">
+      <h5
+        id="tableTitle"
+        class="fw-semibold mb-3"
+        ondblclick="editTableTitle()"
+        style="cursor: pointer; text-align: center"
+        title="Double-click to edit"
+      >
+        TIME STUDY SHEET
+      </h5>
+
+      <!-- Info Section -->
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <div class="mb-2">
+            <strong>Department:</strong>
+            <span
+              id="department"
+              class="text-primary"
+              style="cursor: pointer"
+              ondblclick="editInfo('department')"
+              title="Double-click to edit"
+              >Department Name</span
+            >
+          </div>
+          <div class="mb-2">
+            <strong>Process Name:</strong>
+            <span
+              id="processName"
+              class="text-primary"
+              style="cursor: pointer"
+              ondblclick="editInfo('processName')"
+              title="Double-click to edit"
+              >Process Name</span
+            >
+          </div>
+          <div>
+            <strong>Allowance (%):</strong>
+            <span
+              id="allowance"
+              class="text-primary"
+              style="cursor: pointer"
+              ondblclick="editInfo('allowance')"
+              title="Double-click to edit"
+              >15</span
+            >
+          </div>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <div class="mb-2">
+            <strong>Machine No:</strong>
+            <span
+              id="machineNo"
+              class="text-primary"
+              style="cursor: pointer"
+              ondblclick="editInfo('machineNo')"
+              title="Double-click to edit"
+              >JK-001</span
+            >
+          </div>
+          <div class="mb-2">
+            <strong>Operator Name:</strong>
+            <span
+              id="operatorName"
+              class="text-primary"
+              style="cursor: pointer"
+              ondblclick="editInfo('operatorName')"
+              title="Double-click to edit"
+              >John Doe</span
+            >
+          </div>
+          <div>
+            <strong>Rating (%):</strong>
+            <span
+              id="rating"
+              class="text-primary"
+              style="cursor: pointer"
+              ondblclick="editInfo('rating')"
+              title="Double-click to edit"
+              >100</span
+            >
+          </div>
+        </div>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-bordered text-center align-middle small">
+          <thead class="table-primary">
+            <tr>
+              <th rowspan="2">No</th>
+              <th rowspan="2">Element</th>
+              <th colspan="12">Observations</th>
+              <th rowspan="2">Total OT</th>
+              <th rowspan="2">Avg</th>
+              <th rowspan="2">Normal Time</th>
+              <th rowspan="2">SMV</th>
+            </tr>
+            <tr>
+              <th>1</th>
+              <th>2</th>
+              <th>3</th>
+              <th>4</th>
+              <th>5</th>
+              <th>6</th>
+              <th>7</th>
+              <th>8</th>
+              <th>9</th>
+              <th>10</th>
+              <th>11</th>
+              <th>12</th>
+            </tr>
+          </thead>
+          <tbody id="obsBody"></tbody>
+          <tfoot id="summaryFoot" class="table-secondary fw-semibold">
+            <tr>
+              <td colspan="14" class="text-end">TOTAL</td>
+              <td id="sumTotalOT">0s</td>
+              <td id="sumAvg">0.0s</td>
+              <td id="sumNormalTime">0.0m</td>
+              <td id="sumSMV">0.00m</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <!-- Signature Section -->
+      <div class="row mt-4 mb-5">
+        <div class="col-md-6">
+          <div class="mb-2">
+            <strong>Prepared By:</strong>
+            <div
+              id="preparedBy"
+              class="text-primary"
+              style="cursor: pointer"
+              ondblclick="editInfo('preparedBy')"
+              title="Double-click to edit"
+            >
+              John Doe
+            </div>
+          </div>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <div class="mb-2">
+            <strong>Approved By:</strong>
+            <div
+              id="approvedBy"
+              class="text-primary"
+              style="cursor: pointer"
+              ondblclick="editInfo('approvedBy')"
+              title="Double-click to edit"
+            >
+              John
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Context Menu -->
+    <div id="contextMenu" class="context-menu" style="display: none">
+      <div class="context-menu-item" onclick="editRowFromContext()">
+        <i class="bi bi-pencil"></i>
+        <span>Edit Element</span>
+      </div>
+      <div class="context-menu-item danger" onclick="deleteRowFromContext()">
+        <i class="bi bi-trash"></i>
+        <span>Delete Element</span>
+      </div>
+    </div>
+
+    <!-- FLOATING BUTTON BAR -->
+    <div class="floating-controls">
+      <div class="controls-inner">
+        <button id="startBtn" class="control-btn btn-start">
+          <i class="bi bi-play-fill"></i>
+          <span>Start</span>
+        </button>
+        <button id="recordBtn" class="control-btn btn-record">
+          <i class="bi bi-record-circle-fill"></i>
+          <span>Record</span>
+        </button>
+
+        <div class="timer-display">
+          <span id="stopwatch" class="font-monospace">00:00:00</span>
+        </div>
+
+        <button id="stopBtn" class="control-btn btn-stop">
+          <i class="bi bi-pause-fill"></i>
+          <span>Stop</span>
+        </button>
+        <button id="resetBtn" class="control-btn">
+          <i class="bi bi-arrow-clockwise"></i>
+          <span>Reset</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal fade" id="elementModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content bg-light">
+          <div class="modal-header">
+            <h5 class="modal-title" id="elementModalTitle">Add Element</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body bg-light">
+            <div class="small text-muted">
+              Enter work element below. e.g "Take Material"
+            </div>
+            <input id="elementInput" class="form-control" placeholder="" />
+            <div id="elementError" class="text-danger small mt-1 d-none">
+              Element name is required.
+            </div>
+          </div>
+          <div class="modal-footer bg-light">
+            <button class="btn btn-secondary" data-bs-dismiss="modal">
+              Cancel
+            </button>
+            <button id="saveElement" class="btn btn-primary">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ALERT MODAL -->
+    <div class="modal fade" id="alertModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered modal-md">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="alertTitle">Alert</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <p id="alertMessage" class="mb-0"></p>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-primary" data-bs-dismiss="modal">OK</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CONFIRM MODAL -->
+    <div class="modal fade" id="confirmModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Confirm</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <p id="confirmMessage" class="mb-0"></p>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" data-bs-dismiss="modal">
+              Cancel
+            </button>
+            <button id="confirmYes" class="btn btn-danger">Reset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TABLE TITLE MODAL -->
+    <div class="modal fade" id="tableTitleModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Edit Table Title</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <input
+              id="tableTitleInput"
+              class="form-control"
+              placeholder="Enter table title"
+            />
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" data-bs-dismiss="modal">
+              Cancel
+            </button>
+            <button id="saveTableTitle" class="btn btn-primary">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INFO EDIT MODAL -->
+    <div class="modal fade" id="infoModal" tabindex="-1">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title" id="infoModalTitle">Edit Information</h5>
+            <button class="btn-close" data-bs-dismiss="modal"></button>
+          </div>
+          <div class="modal-body">
+            <input
+              id="infoInput"
+              class="form-control"
+              placeholder="Enter value"
+            />
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" data-bs-dismiss="modal">
+              Cancel
+            </button>
+            <button id="saveInfo" class="btn btn-primary">Save</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="bootstrap/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      /* ---------- STOPWATCH ---------- */
+      const stopwatchEl = document.getElementById("stopwatch");
+      let seconds = 0;
+      let lastRecordSeconds = 0;
+      let timer = null;
+
+      function formatTime(sec) {
+        const h = String(Math.floor(sec / 3600)).padStart(2, "0");
+        const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+        const s = String(sec % 60).padStart(2, "0");
+        return `${h}:${m}:${s}`;
+      }
+
+      /* ---------- BOOTSTRAP MODALS ---------- */
+      const elementModal = new bootstrap.Modal("#elementModal");
+      const alertModal = new bootstrap.Modal("#alertModal");
+      const confirmModal = new bootstrap.Modal("#confirmModal");
+      const tableTitleModal = new bootstrap.Modal("#tableTitleModal");
+      const infoModal = new bootstrap.Modal("#infoModal");
+
+      function showAlert(message, title = "Alert") {
+        document.getElementById("alertTitle").textContent = title;
+        document.getElementById("alertMessage").textContent = message;
+        alertModal.show();
+      }
+
+      function showConfig(){
+
+      }
+
+      function showConfirm(message, onConfirm) {
+        document.getElementById("confirmMessage").textContent = message;
+        const confirmYes = document.getElementById("confirmYes");
+
+        // Remove old listeners
+        const newConfirmYes = confirmYes.cloneNode(true);
+        confirmYes.parentNode.replaceChild(newConfirmYes, confirmYes);
+
+        newConfirmYes.onclick = () => {
+          confirmModal.hide();
+          onConfirm();
+        };
+
+        confirmModal.show();
+      }
+
+      /* ---------- DATA ---------- */
+      const obsBody = document.getElementById("obsBody");
+      let elements = [];
+      let obsRow = 0;
+      let obsCol = 0;
+      let editingIndex = null;
+
+      /* ---------- CONTROLS ---------- */
+      const startBtn = document.getElementById("startBtn");
+      const stopBtn = document.getElementById("stopBtn");
+      const recordBtn = document.getElementById("recordBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const addBtn = document.getElementById("addBtn");
+      const printBtn = document.getElementById("printBtn");
+      const saveElement = document.getElementById("saveElement");
+      const elementInput = document.getElementById("elementInput");
+      const tableTitle = document.getElementById("tableTitle");
+      const tableTitleInput = document.getElementById("tableTitleInput");
+      const saveTableTitle = document.getElementById("saveTableTitle");
+      const infoInput = document.getElementById("infoInput");
+      const saveInfo = document.getElementById("saveInfo");
+      const infoModalTitle = document.getElementById("infoModalTitle");
+      const contextMenu = document.getElementById("contextMenu");
+
+      let currentInfoField = null;
+      let contextMenuRowIndex = null;
+
+      function canRun() {
+        return elements.length > 0;
+      }
+
+      function onDeleteElement(index) {
+        // Stop timer if running
+        if (timer) stop();
+
+        elements.splice(index, 1);
+
+        // Fix obsRow / obsCol
+        if (elements.length === 0) {
+          obsRow = 0;
+          obsCol = 0;
+          lastRecordSeconds = 0;
+        } else if (obsRow >= elements.length) {
+          obsRow = elements.length - 1;
+        }
+
+        renderTable();
+        updateButtons(false);
+      }
+
+      function onEditElement(index) {
+        editingIndex = index;
+        const elementModalTitle = document.getElementById("elementModalTitle");
+        elementModalTitle.textContent = "Edit Element";
+        elementInput.value = elements[index].name;
+        elementModal.show();
+      }
+
+      /* ---------- CONTEXT MENU ---------- */
+      function showContextMenu(e, rowIndex) {
+        e.preventDefault();
+        contextMenuRowIndex = rowIndex;
+
+        contextMenu.style.display = "block";
+        contextMenu.style.left = e.pageX + "px";
+        contextMenu.style.top = e.pageY + "px";
+      }
+
+      function hideContextMenu() {
+        contextMenu.style.display = "none";
+        contextMenuRowIndex = null;
+      }
+
+      function editRowFromContext() {
+        if (contextMenuRowIndex !== null) {
+          onEditElement(contextMenuRowIndex);
+        }
+        hideContextMenu();
+      }
+
+      function deleteRowFromContext() {
+        if (contextMenuRowIndex !== null) {
+          onDeleteElement(contextMenuRowIndex);
+        }
+        hideContextMenu();
+      }
+
+      // Hide context menu when clicking outside
+      document.addEventListener("click", hideContextMenu);
+      document.addEventListener("contextmenu", (e) => {
+        // Only prevent default if not on a table row
+        if (!e.target.closest("tbody tr")) {
+          hideContextMenu();
+        }
+      });
+
+      function updateButtons(running) {
+        startBtn.disabled = running || !canRun() || isAllObservationsFilled();
+        stopBtn.disabled = !running;
+        recordBtn.disabled = !running;
+        resetBtn.disabled = !canRun();
+      }
+
+      /* ---------- TIMER ---------- */
+      function start() {
+        if (timer || !canRun()) return;
+        timer = setInterval(() => {
+          seconds++;
+          stopwatchEl.textContent = formatTime(seconds);
+        }, 1000);
+        updateButtons(true);
+      }
+
+      function stop() {
+        clearInterval(timer);
+        timer = null;
+        updateButtons(false);
+      }
+
+      function reset() {
+        showConfirm(
+          "Are you sure you want to reset all data? This action cannot be undone.",
+          () => {
+            stop();
+            seconds = 0;
+            lastRecordSeconds = 0;
+            obsRow = 0;
+            obsCol = 0;
+            elements.forEach((e) => e.observations.fill(null));
+            stopwatchEl.textContent = "00:00:00";
+            renderTable();
+            updateButtons(false);
+          },
+        );
+      }
+
+      /* ---------- RECORD ---------- */
+      function record() {
+        if (!timer || obsCol >= 12) return;
+
+        const delta = seconds - lastRecordSeconds;
+        lastRecordSeconds = seconds;
+
+        elements[obsRow].observations[obsCol] = {
+          timeSeconds: seconds,
+          deltaSeconds: delta,
+        };
+
+        obsRow++;
+        if (obsRow >= elements.length) {
+          obsRow = 0;
+          obsCol++;
+        }
+
+        renderTable();
+
+        // Check if all observations are filled
+        if (obsCol >= 12 || isAllObservationsFilled()) {
+          stop();
+          showAlert(
+            "All observations have been completed! The timer has been stopped.",
+            "Done",
+          );
+        }
+      }
+
+      function isAllObservationsFilled() {
+        return elements.every((el) =>
+          el.observations.every((obs) => obs !== null),
+        );
+      }
+
+      /* ---------- CALCULATIONS ---------- */
+      function calculateTotal(el) {
+        return el.observations
+          .filter((v) => v)
+          .reduce((sum, v) => sum + v.deltaSeconds, 0);
+      }
+
+      function calculateAverage(el) {
+        const vals = el.observations.filter((v) => v);
+        return vals.length ? calculateTotal(el) / vals.length : 0;
+      }
+
+      function calculateSMV(el) {
+        const { observations = [] } = el;
+        // Get rating and allowance from the editable fields
+        const ratingValue =
+          parseFloat(document.getElementById("rating").textContent) / 100 || 1;
+        const allowanceValue =
+          parseFloat(document.getElementById("allowance").textContent) / 100 ||
+          0;
+
+        const valid = observations.filter((o) => o?.deltaSeconds > 0);
+
+        // Always return an object with normalTime and smv properties
+        if (!valid.length) return { normalTime: 0, smv: 0 };
+
+        const avgMinutes =
+          valid.reduce((s, o) => s + o.deltaSeconds, 0) / valid.length / 60;
+        const normalTime = avgMinutes * ratingValue;
+        const smv = normalTime * (1 + allowanceValue);
+
+        return { normalTime, smv };
+      }
+
+      function updateSummaryRow() {
+        let totalOT = 0;
+        let totalAvg = 0;
+        let totalNormal = 0;
+        let totalSMV = 0;
+        let count = 0;
+
+        elements.forEach((el) => {
+          const total = calculateTotal(el);
+          const avg = calculateAverage(el);
+          const { normalTime, smv } = calculateSMV(el);
+
+          if (total > 0) {
+            totalOT += total;
+            totalAvg += avg;
+            totalNormal += normalTime;
+            totalSMV += smv;
+            count++;
+          }
+        });
+
+        document.getElementById("sumTotalOT").textContent = `${totalOT}s`;
+        document.getElementById("sumAvg").textContent = count
+          ? `${(totalAvg / count).toFixed(1)}s`
+          : "0.0s";
+        document.getElementById("sumNormalTime").textContent =
+          `${totalNormal.toFixed(1)}m`;
+        document.getElementById("sumSMV").textContent =
+          `${totalSMV.toFixed(2)}m`;
+      }
+
+      /* ---------- TABLE ---------- */
+      function renderTable() {
+        obsBody.innerHTML = "";
+
+        if (!elements.length) {
+          obsBody.innerHTML = `
+              <tr style="row-height:23px;">
+                <td colspan="18" class="text-muted py-4">
+                  No elements added. Click + to add.
+                </td>
+              </tr>`;
+          return;
+        }
+
+        elements.forEach((el, i) => {
+          const tr = document.createElement("tr");
+
+          // Add right-click context menu
+          tr.addEventListener("contextmenu", (e) => showContextMenu(e, i));
+
+          tr.innerHTML += `
+                <td>${i + 1}</td>
+                <td ondblclick="onEditElement(${i})" style="cursor: pointer; text-align: left; white-space: normal; word-break: break-word;"
+          title="Double-click to edit">${el.name}</td>
+              `;
+
+          for (let j = 0; j < 12; j++) {
+            const obs = el.observations[j];
+            const active = i === obsRow && j === obsCol && timer;
+            tr.innerHTML += obs
+              ? `<td class="obs-cell ${active ? "table-warning" : ""}">
+            ${formatTime(obs.timeSeconds)}
+            <span class="obs-badge">${obs.deltaSeconds}s</span>
+          </td>`
+              : `<td class="${active ? "table-warning" : ""}"></td>`;
+          }
+
+          const total = calculateTotal(el);
+          const avg = calculateAverage(el);
+          const { normalTime, smv } = calculateSMV(el);
+
+          tr.innerHTML += `
+            <td>${total}s</td>
+            <td>${avg.toFixed(1)}s</td>
+            <td>${normalTime.toFixed(1)}m</td>
+            <td>${smv.toFixed(2)}m</td>
+          `;
+
+          obsBody.appendChild(tr);
+        });
+
+        updateSummaryRow();
+      }
+
+      /* ---------- ELEMENT MODAL ---------- */
+      saveElement.onclick = () => {
+        const name = elementInput.value.trim();
+        if (!name) {
+          showAlert("Please enter an element name.", "Validation Error");
+          return;
+        }
+
+        if (editingIndex !== null) {
+          // Edit existing element
+          elements[editingIndex].name = name;
+          editingIndex = null;
+        } else {
+          // Add new element
+          elements.push({ name, observations: Array(12).fill(null) });
+        }
+
+        elementInput.value = "";
+        elementModal.hide();
+        renderTable();
+        updateButtons(false);
+      };
+
+      // Reset modal state when closed
+      document
+        .getElementById("elementModal")
+        .addEventListener("hidden.bs.modal", () => {
+          editingIndex = null;
+          elementInput.value = "";
+          document.getElementById("elementModalTitle").textContent =
+            "Add Element";
+        });
+
+      /* ---------- TABLE TITLE EDIT ---------- */
+      function editTableTitle() {
+        tableTitleInput.value = tableTitle.textContent;
+        tableTitleModal.show();
+      }
+
+      saveTableTitle.onclick = () => {
+        const title = tableTitleInput.value.trim();
+        if (!title) {
+          showAlert("Please enter a table title.", "Validation Error");
+          return;
+        }
+
+        tableTitle.textContent = title;
+        tableTitleModal.hide();
+      };
+
+      // Allow Enter key to save
+      tableTitleInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") {
+          saveTableTitle.click();
+        }
+      });
+
+      /* ---------- INFO FIELDS EDIT ---------- */
+      const infoFieldLabels = {
+        department: "Department",
+        processName: "Process Name",
+        allowance: "Allowance (%)",
+        machineNo: "Machine No",
+        operatorName: "Operator Name",
+        rating: "Rating (%)",
+        preparedBy: "Prepared By",
+        approvedBy: "Approved By",
+      };
+
+      function editInfo(fieldId) {
+        currentInfoField = fieldId;
+        const fieldElement = document.getElementById(fieldId);
+        const currentValue = fieldElement.textContent;
+
+        infoModalTitle.textContent = `Edit ${infoFieldLabels[fieldId]}`;
+        infoInput.value = currentValue === "Not set" ? "" : currentValue;
+        infoInput.placeholder = `Enter ${infoFieldLabels[fieldId].toLowerCase()}`;
+        infoModal.show();
+      }
+
+      saveInfo.onclick = () => {
+        const value = infoInput.value.trim();
+        if (!value) {
+          showAlert("Please enter a value.", "Validation Error");
+          return;
+        }
+
+        const fieldElement = document.getElementById(currentInfoField);
+        fieldElement.textContent = value;
+        infoModal.hide();
+      };
+
+      // Allow Enter key to save
+      infoInput.addEventListener("keypress", (e) => {
+        if (e.key === "Enter") {
+          saveInfo.click();
+        }
+      });
+
+      /* ---------- INIT ---------- */
+      startBtn.onclick = start;
+      stopBtn.onclick = stop;
+      recordBtn.onclick = record;
+      resetBtn.onclick = reset;
+      addBtn.onclick = () => elementModal.show();
+      printBtn.onclick = () => {
+        window.print();
+      };
+
+      renderTable();
+      updateButtons(false);
+    </script>
+  </body>
+</html>
